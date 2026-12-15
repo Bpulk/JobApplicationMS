@@ -57,7 +57,7 @@ public class ReviewController {
     }
 
     @GetMapping("/averageRating")
-    public Double getAveragerating(@RequestParam Long CompanyId){
+    public Double getAveragerating(@RequestParam("companyId") Long CompanyId){
         List<Review> reviewList = reviewService.getAllReviews(CompanyId);
         return reviewList.stream()
                 .map(Review :: getRating)

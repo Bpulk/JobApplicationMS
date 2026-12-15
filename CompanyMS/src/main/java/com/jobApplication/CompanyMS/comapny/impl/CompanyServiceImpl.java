@@ -6,6 +6,7 @@ import com.jobApplication.CompanyMS.comapny.CompanyRepository;
 import com.jobApplication.CompanyMS.comapny.CompanyService;
 import com.jobApplication.CompanyMS.comapny.clients.ReviewClient;
 import com.jobApplication.CompanyMS.comapny.dto.ReviewMessage;
+import jakarta.ws.rs.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -58,6 +59,12 @@ public class CompanyServiceImpl implements CompanyService {
 
     @Override
     public void updateCompanyRating(ReviewMessage reviewMessage) {
+        Company company = companyRepository.findById(reviewMessage.getCompanyId())
+                .orElseThrow(() -> new NotFoundException("Company Not found!!" + reviewMessage.getCompanyId()));
+
+        Double avearageRating = reviewClient.getAverageRatingForCompany(reviewMessage.getCompanyId());
+        company.setRating(avearageRating);
+        companyRepository.save(company);
 
     }
 }
