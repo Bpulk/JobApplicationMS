@@ -4,12 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#060813" />
-    <meta name="description" content="A clear view of the opportunities on your radar." />
-    <title>Orbit — Job tracker</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('color-scheme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta && (stored === 'light' || stored === 'dark')) {
+            meta.content = stored;
+          }
+          var isLight = stored === 'light' || (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.content = isLight ? '#f3f5fb' : '#070914';
+          }
+        } catch {}
+      })();
+    </script>
+    <meta name="theme-color" content="#070914" />
+    <meta name="description" content="A clear view of the opportunities on your radar across JobMS, CompanyMS, and ReviewMS." />
+    <title>Overview · Orbit Job Ecosystem</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

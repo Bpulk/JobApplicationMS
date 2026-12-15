@@ -3,37 +3,52 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[12px] text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300/70 focus-visible:ring-offset-1 focus-visible:ring-offset-transparent disabled:pointer-events-none disabled:opacity-50 will-change-transform btn-ripple select-none',
+  [
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold',
+    'transition-[background-color,border-color,color,box-shadow,transform] duration-150',
+    'focus-visible:outline-2 focus-visible:outline-offset-2',
+    'disabled:pointer-events-none disabled:opacity-50',
+  ].join(' '),
   {
     variants: {
       variant: {
         primary:
-          'bg-gradient-to-b from-[#c5beff] to-[#aba0ff] text-[#120e29] shadow-[0_8px_24px_-4px_rgba(150,135,255,.35),inset_0_1px_0_rgba(255,255,255,.5)] hover:from-[#d5ceff] hover:to-[#b8aeff] hover:shadow-[0_12px_28px_-4px_rgba(150,135,255,.5),inset_0_1px_0_rgba(255,255,255,.6)] active:scale-[0.97]',
+          'bg-[var(--accent)] text-[var(--accent-fg)] shadow-[var(--glass-highlight),var(--shadow-card)] hover:bg-[var(--accent-hover)] active:scale-[0.98]',
         secondary:
-          'border border-white/[.12] bg-white/[.06] text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,.14)] hover:border-white/[.22] hover:bg-white/[.1] active:scale-[0.97]',
+          'border border-[var(--border-control)] bg-[var(--surface-subtle)] text-[var(--text-primary)] shadow-[var(--glass-highlight)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-subtle-hover)] active:scale-[0.98]',
         ghost:
-          'text-white/60 hover:bg-white/[.07] hover:text-white active:scale-[0.97]',
+          'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] active:scale-[0.98]',
         danger:
-          'border border-rose-300/[.2] bg-rose-500/[.12] text-rose-200 shadow-[inset_0_1px_0_rgba(255,100,100,.15)] hover:bg-rose-500/[.2] hover:border-rose-300/[.35] active:scale-[0.97]',
+          'border border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)] shadow-[var(--glass-highlight)] hover:brightness-110 active:scale-[0.98]',
       },
       size: {
-        default: 'h-10 px-4',
-        sm: 'h-8 rounded-xl px-3 text-xs',
-        icon: 'size-9 rounded-xl p-0',
+        default: 'min-h-10 px-4 py-2 text-sm',
+        sm: 'min-h-8 rounded-[10px] px-3 py-1.5 text-xs',
+        icon: 'min-h-9 min-w-9 rounded-[11px] p-1.5',
       },
     },
     defaultVariants: { variant: 'primary', size: 'default' },
   }
 );
 
-export function Button({ className, variant, size, loading = false, children, disabled, ...props }) {
+export function Button({
+  className,
+  variant,
+  size,
+  type = 'button',
+  loading = false,
+  children,
+  disabled,
+  ...props
+}) {
   return (
     <button
+      type={type}
       className={cn(buttonVariants({ variant, size }), className)}
       disabled={disabled || loading}
       {...props}
     >
-      {loading && <Loader2 size={13} className="animate-spin text-current" />}
+      {loading && <Loader2 size={14} className="animate-spin text-current" aria-hidden="true" />}
       {children}
     </button>
   );

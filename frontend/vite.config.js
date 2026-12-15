@@ -23,9 +23,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           const modulePath = id.replaceAll('\\', '/');
-          if (modulePath.includes('/node_modules/@mui/') || modulePath.includes('/node_modules/@emotion/')) return 'mui';
           if (modulePath.includes('/node_modules/react-dom/') || modulePath.includes('/node_modules/react/')) return 'react';
-          if (modulePath.includes('/node_modules/motion/')) return 'motion';
         },
       },
     },
