@@ -4,7 +4,7 @@ import { cn } from '../../lib/utils.js';
 
 const buttonVariants = cva(
   [
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold',
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold',
     'transition-[background-color,border-color,color,box-shadow,transform] duration-150',
     'focus-visible:outline-2 focus-visible:outline-offset-2',
     'disabled:pointer-events-none disabled:opacity-50',
@@ -12,19 +12,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary:
-          'bg-[var(--accent)] text-[var(--accent-fg)] shadow-[var(--glass-highlight),var(--shadow-card)] hover:bg-[var(--accent-hover)] active:scale-[0.98]',
-        secondary:
-          'border border-[var(--border-control)] bg-[var(--surface-subtle)] text-[var(--text-primary)] shadow-[var(--glass-highlight)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-subtle-hover)] active:scale-[0.98]',
+        primary: 'btn-apple-primary active:scale-[0.97]',
+        secondary: 'btn-apple-glass active:scale-[0.97]',
         ghost:
-          'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] active:scale-[0.98]',
+          'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] hover:shadow-[var(--glass-highlight-sm)] active:scale-[0.97]',
         danger:
-          'border border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)] shadow-[var(--glass-highlight)] hover:brightness-110 active:scale-[0.98]',
+          'border border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)] backdrop-blur-md shadow-[var(--glass-highlight-sm)] hover:brightness-110 active:scale-[0.97]',
       },
       size: {
-        default: 'min-h-10 px-4 py-2 text-sm',
-        sm: 'min-h-8 rounded-[10px] px-3 py-1.5 text-xs',
-        icon: 'min-h-9 min-w-9 rounded-[11px] p-1.5',
+        default: 'min-h-10 px-5 py-2 text-sm',
+        sm: 'min-h-8 px-3.5 py-1.5 text-xs',
+        icon: 'min-h-9 min-w-9 p-1.5',
       },
     },
     defaultVariants: { variant: 'primary', size: 'default' },

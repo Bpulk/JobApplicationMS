@@ -113,7 +113,7 @@ function CompanyMark({ company, className = '' }) {
     <span
       aria-hidden="true"
       className={cx(
-        'grid size-10 shrink-0 place-items-center rounded-[13px] border font-display text-xs font-bold shadow-[var(--glass-highlight)] select-none',
+        'grid size-10 shrink-0 place-items-center rounded-[13px] border font-display text-xs font-bold shadow-[var(--glass-highlight-sm)] select-none',
         tone,
         className
       )}
@@ -268,7 +268,7 @@ function App() {
     syncDocumentColorScheme(storedScheme);
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', resolvedTheme === 'light' ? '#f3f5fb' : '#070914');
+      themeColorMeta.setAttribute('content', resolvedTheme === 'light' ? '#eef3fc' : '#060916');
     }
   }, [storedScheme, resolvedTheme]);
 
@@ -718,19 +718,20 @@ function App() {
         Skip to main content
       </a>
 
-      {/* Atmospheric ambient background */}
+      {/* Atmospheric Apple mesh wallpaper canvas */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div className="ambient-base absolute inset-0" />
-        <div className="ambient-orb-primary absolute start-[5%] -top-32 h-[480px] w-[560px] rounded-full" />
-        <div className="ambient-orb-secondary absolute end-[2%] top-36 h-[440px] w-[480px] rounded-full" />
-        <div className="ambient-orb-tertiary absolute bottom-10 start-[35%] h-[380px] w-[460px] rounded-full" />
-        <div className="ambient-grid absolute inset-0" />
+        <div className="ambient-orb-primary absolute start-[4%] -top-36 h-[560px] w-[660px] rounded-full" />
+        <div className="ambient-orb-secondary absolute end-[0%] top-20 h-[520px] w-[580px] rounded-full" />
+        <div className="ambient-orb-tertiary absolute bottom-[-6%] start-[38%] h-[460px] w-[540px] rounded-full" />
+        <div className="ambient-orb-quaternary absolute bottom-[8%] start-[-6%] h-[440px] w-[500px] rounded-full" />
+        <div className="ambient-sheen absolute inset-0" />
         <div className="noise-overlay absolute inset-0" />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-[1600px]">
-        {/* Desktop Sidebar */}
-        <aside className="sidebar-glass sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col px-5 py-7 lg:flex">
+        {/* Desktop Floating Glass Sidebar */}
+        <aside className="sidebar-glass orbit-scroll sticky top-4 my-4 ms-4 hidden h-[calc(100dvh-2rem)] w-[264px] shrink-0 flex-col overflow-y-auto rounded-[28px] px-4 py-6 lg:flex">
           <a
             className="mb-9 flex items-center gap-3 rounded-xl px-2 py-1 focus-visible:outline-2"
             href="#dashboard"
@@ -764,7 +765,7 @@ function App() {
                   <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
                   <span>{item.label}</span>
                   {typeof item.count === 'number' && item.count > 0 && (
-                    <span className="ms-auto rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-muted)] tabular-nums">
+                    <span className="ms-auto rounded-full border border-[var(--border-subtle)] bg-[var(--surface-pill)] px-2 py-0.5 text-xs font-semibold text-[var(--text-muted)] shadow-[var(--glass-highlight-sm)] tabular-nums">
                       {item.count}
                     </span>
                   )}
@@ -792,7 +793,7 @@ function App() {
             </div>
 
             <div className="flex items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
-              <div className="grid size-9 shrink-0 place-items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-xs font-bold text-[var(--text-secondary)]">
+              <div className="glass-subcard grid size-9 shrink-0 place-items-center rounded-xl text-xs font-bold text-[var(--text-secondary)]">
                 JD
               </div>
               <div className="min-w-0">
@@ -805,78 +806,80 @@ function App() {
 
         {/* Workspace Column */}
         <div className="flex min-w-0 flex-1 flex-col">
-          {/* Sticky Frosted Header */}
-          <header className="topbar-glass sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-between gap-3 px-5 py-2.5 sm:px-8 lg:px-12">
-            <div className="flex items-center gap-2.5">
-              <a
-                href="#dashboard"
-                onClick={(event) => {
-                  event.preventDefault();
-                  goTo('dashboard');
-                }}
-                className="flex items-center gap-2 lg:hidden"
-                aria-label="Orbit home"
-              >
-                <span className="brand-symbol size-7 rounded-lg" aria-hidden="true">
-                  <span />
+          {/* Floating Frosted Glass Header */}
+          <div className="topbar-scrim sticky top-0 z-20 px-4 pt-3.5 pb-1.5 sm:px-8 lg:px-10">
+            <header className="topbar-glass flex min-h-14 flex-wrap items-center justify-between gap-3 rounded-[20px] px-4 py-2 sm:px-5">
+              <div className="flex items-center gap-2.5">
+                <a
+                  href="#dashboard"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    goTo('dashboard');
+                  }}
+                  className="flex items-center gap-2 lg:hidden"
+                  aria-label="Orbit home"
+                >
+                  <span className="brand-symbol size-7 rounded-[10px]" aria-hidden="true">
+                    <span />
+                  </span>
+                  <span className="font-display text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
+                    orbit<span className="text-[var(--accent)]">.</span>
+                  </span>
+                </a>
+                <span className="hidden font-display text-xs font-bold text-[var(--text-muted)] lg:inline">Workspace</span>
+                <ChevronRight size={14} className="text-[var(--text-muted)]" aria-hidden="true" />
+                <span className="text-sm font-semibold text-[var(--text-primary)]">
+                  {view === 'dashboard' ? 'Overview' : view === 'jobs' ? 'Job board' : 'Companies'}
                 </span>
-                <span className="font-display text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
-                  orbit<span className="text-[var(--accent)]">.</span>
-                </span>
-              </a>
-              <span className="hidden font-display text-xs font-bold text-[var(--text-muted)] lg:inline">Workspace</span>
-              <ChevronRight size={14} className="text-[var(--text-muted)]" aria-hidden="true" />
-              <span className="text-sm font-semibold text-[var(--text-primary)]">
-                {view === 'dashboard' ? 'Overview' : view === 'jobs' ? 'Job board' : 'Companies'}
-              </span>
-            </div>
+              </div>
 
-            <div className="flex items-center gap-2">
-              <span
-                className={cx(
-                  'status-badge hidden sm:inline-flex',
-                  apiStatus === 'online' ? 'status-online' : apiStatus === 'offline' ? 'status-offline' : 'status-loading'
-                )}
-              >
+              <div className="flex items-center gap-2">
                 <span
-                  aria-hidden="true"
                   className={cx(
-                    'size-1.5 rounded-full bg-current',
-                    apiStatus === 'loading' && 'animate-pulse'
+                    'status-badge hidden sm:inline-flex',
+                    apiStatus === 'online' ? 'status-online' : apiStatus === 'offline' ? 'status-offline' : 'status-loading'
                   )}
-                />
-                {apiStatus === 'online' ? 'Cluster Online' : apiStatus === 'offline' ? 'API Offline' : 'Connecting'}
-              </span>
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cx(
+                      'size-1.5 rounded-full bg-current',
+                      apiStatus === 'loading' && 'animate-pulse'
+                    )}
+                  />
+                  {apiStatus === 'online' ? 'Cluster Online' : apiStatus === 'offline' ? 'API Offline' : 'Connecting'}
+                </span>
 
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={toggleTheme}
-                aria-label={resolvedTheme === 'dark' ? 'Light mode' : 'Dark mode'}
-                className="gap-1.5"
-              >
-                {resolvedTheme === 'dark' ? (
-                  <Sun size={14} aria-hidden="true" />
-                ) : (
-                  <Moon size={14} aria-hidden="true" />
-                )}
-                <span className="hidden sm:inline">{resolvedTheme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
-              </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={toggleTheme}
+                  aria-label={resolvedTheme === 'dark' ? 'Light mode' : 'Dark mode'}
+                  className="gap-1.5"
+                >
+                  {resolvedTheme === 'dark' ? (
+                    <Sun size={14} aria-hidden="true" />
+                  ) : (
+                    <Moon size={14} aria-hidden="true" />
+                  )}
+                  <span className="hidden sm:inline">{resolvedTheme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+                </Button>
 
-              <Button
-                variant="secondary"
-                size="icon"
-                onClick={loadData}
-                aria-label="Refresh cluster data"
-              >
-                <RefreshCw size={15} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
-              </Button>
-            </div>
-          </header>
+                <Button
+                  variant="secondary"
+                  size="icon"
+                  onClick={loadData}
+                  aria-label="Refresh cluster data"
+                >
+                  <RefreshCw size={15} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
+                </Button>
+              </div>
+            </header>
+          </div>
 
-          {/* Mobile Navigation */}
-          <nav aria-label="Mobile" className="border-b border-[var(--border-subtle)] px-4 py-2 sm:px-8 lg:hidden">
-            <div className="grid grid-cols-3 gap-1.5">
+          {/* Mobile Segmented Glass Navigation */}
+          <nav aria-label="Mobile" className="px-4 pt-2 sm:px-8 lg:hidden">
+            <div className="glass-tray grid grid-cols-3 gap-1 rounded-2xl p-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = view === item.id;
@@ -896,13 +899,17 @@ function App() {
             </div>
           </nav>
 
-          {loading && <progress aria-label="Loading workspace data" className="orbit-progress" />}
+          {loading && (
+            <div className="px-4 pt-1 sm:px-8 lg:px-10">
+              <progress aria-label="Loading workspace data" className="orbit-progress" />
+            </div>
+          )}
 
-          <main id="main-content" className="view-stage min-w-0 flex-1 px-5 pb-12 pt-6 sm:px-8 sm:pt-8 lg:px-12">
+          <main id="main-content" className="view-stage min-w-0 flex-1 px-5 pb-12 pt-5 sm:px-8 sm:pt-6 lg:px-10">
             {apiStatus === 'offline' && !loading && (
               <div
                 role="alert"
-                className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-3 text-sm text-[var(--danger-text)]"
+                className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-3 text-sm text-[var(--danger-text)] backdrop-blur-md shadow-[var(--glass-highlight-sm)]"
               >
                 <div className="flex items-center gap-2.5">
                   <WifiOff size={17} aria-hidden="true" className="shrink-0" />
@@ -921,13 +928,13 @@ function App() {
 
             {view === 'dashboard' && (
               <>
-                <section className="hero-panel relative isolate overflow-hidden rounded-[26px] px-6 py-7 sm:px-9 sm:py-9">
+                <section className="hero-panel relative isolate overflow-hidden rounded-[28px] px-6 py-7 sm:px-9 sm:py-9">
                   <div className="hero-noise absolute inset-0 -z-10" aria-hidden="true" />
                   <div className="hero-glow absolute -end-10 -top-36 -z-10 size-[420px] rounded-full" aria-hidden="true" />
                   <div className="orbit-ring end-14 top-10 hidden sm:block" aria-hidden="true" />
 
                   <div className="relative max-w-[660px]">
-                    <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--accent-text)]">
+                    <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-bold tracking-wider text-[var(--accent-text)] shadow-[var(--glass-highlight-sm)]">
                       <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
                       <span>ENTERPRISE PIPELINE ARCHITECTURE</span>
                     </div>
@@ -1147,26 +1154,28 @@ function App() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Category filters">
-                    {JOB_CATEGORIES.map((tag) => {
-                      const active = activeFilter === tag;
-                      return (
-                        <button
-                          key={tag}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setActiveFilter(tag)}
-                          className={cx(
-                            'min-h-8 rounded-lg border px-3 py-1 text-xs font-semibold transition',
-                            active
-                              ? 'border-[var(--accent-soft-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                              : 'border-transparent text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]'
-                          )}
-                        >
-                          {tag}
-                        </button>
-                      );
-                    })}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="glass-tray inline-flex flex-wrap items-center gap-1 rounded-2xl p-1 sm:rounded-full" role="group" aria-label="Category filters">
+                      {JOB_CATEGORIES.map((tag) => {
+                        const active = activeFilter === tag;
+                        return (
+                          <button
+                            key={tag}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setActiveFilter(tag)}
+                            className={cx(
+                              'min-h-8 rounded-full border px-3.5 py-1 text-xs font-semibold transition',
+                              active
+                                ? 'border-[var(--border-glass)] bg-[var(--surface-pill)] text-[var(--accent-text)] shadow-[var(--glass-highlight-sm),var(--shadow-pill)]'
+                                : 'border-transparent text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]'
+                            )}
+                          >
+                            {tag}
+                          </button>
+                        );
+                      })}
+                    </div>
                     {hasActiveJobFilters && (
                       <button
                         type="button"
@@ -1175,7 +1184,7 @@ function App() {
                           setActiveFilter('All');
                           setCompanyFilter('all');
                         }}
-                        className="ms-1 min-h-8 rounded-lg px-2.5 text-xs font-semibold text-[var(--accent-text)] hover:underline"
+                        className="ms-1 min-h-8 rounded-full px-2.5 text-xs font-semibold text-[var(--accent-text)] hover:underline"
                       >
                         Reset filters
                       </button>
@@ -1309,7 +1318,7 @@ function App() {
             )}
           </main>
 
-          <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] px-5 py-5 text-xs text-[var(--text-muted)] sm:px-8 lg:px-12">
+          <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] px-5 py-5 text-xs text-[var(--text-muted)] sm:px-8 lg:px-10">
             <span>JobApplicationMS Distributed Ecosystem · Spring Cloud & React 19</span>
             <span className="font-display font-bold tracking-wide text-[var(--text-secondary)]">
               ORBIT <span className="text-[var(--accent)]" aria-hidden="true">✦</span>
@@ -1429,18 +1438,18 @@ function App() {
 
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 {selectedJob.location && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-pill)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--glass-highlight-sm)]">
                     <MapPin size={13} aria-hidden="true" />
                     {selectedJob.location}
                   </span>
                 )}
-                <span className="inline-flex items-center rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-text)]">
+                <span className="inline-flex items-center rounded-full border border-[var(--accent-soft-border)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-text)] shadow-[var(--glass-highlight-sm)]">
                   {formatSalary(selectedJob)}
                 </span>
                 {selectedJobCompany && <RatingBadge rating={selectedJobCompanyRating} count={selectedJobReviews.length} />}
               </div>
 
-              <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
+              <div className="glass-subcard mt-5 rounded-2xl p-4">
                 <SectionLabel>Role notes</SectionLabel>
                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--text-secondary)]">
                   {selectedJob.description || 'No description added yet. Edit this role to capture tech stack, interview notes, or key criteria.'}
@@ -1565,7 +1574,7 @@ function App() {
                         <button
                           type="button"
                           onClick={() => showJobDetail(job)}
-                          className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-start transition hover:border-[var(--border-hover)] hover:bg-[var(--surface-subtle-hover)]"
+                          className="glass-subcard flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-start transition hover:border-[var(--border-hover)] hover:bg-[var(--surface-pill)]"
                         >
                           <span className="min-w-0">
                             <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
@@ -2006,7 +2015,7 @@ function ReviewCard({ review, onEdit, onDelete }) {
   const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
   const title = review.title || 'Company review';
   return (
-    <li className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3.5">
+    <li className="glass-subcard rounded-2xl p-3.5">
       <article>
         <div className="flex items-start justify-between gap-2">
           <div>

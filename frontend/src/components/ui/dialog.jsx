@@ -178,7 +178,7 @@ export function DialogContent({ className, children, ...props }) {
           type="button"
           onClick={requestClose}
           aria-label="Close dialog"
-          className="absolute end-5 top-5 grid min-h-9 min-w-9 place-items-center rounded-xl border border-[var(--border-control)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] shadow-[var(--glass-highlight)] transition hover:border-[var(--border-hover)] hover:bg-[var(--surface-subtle-hover)] hover:text-[var(--text-primary)] active:scale-95"
+          className="btn-apple-glass absolute end-5 top-5 grid min-h-9 min-w-9 place-items-center rounded-full text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-95"
         >
           <X size={16} aria-hidden="true" />
         </button>
